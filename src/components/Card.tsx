@@ -1,17 +1,23 @@
+import { useState } from "react";
 import type { Pet } from "../containers/Home/FeaturedPetsSection";
 import { Heart, MapPin, Calendar } from "lucide-react";
-import { useState } from "react";
 import { PetModal } from "./PetModal";
 import { Section } from "./Section";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import type { RootState } from "../utils/appStore";
+import { useDispatch } from "react-redux";
+import { toggleInterested } from "../utils/animalsSlice";
+import type { AppDispatch } from "../utils/appStore";
 
 export const Card = ({ pet }: { pet: Pet }) => {
-  const [isLiked, setIsLiked] = useState(pet.liked);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const navigate = useNavigate();
   const user = useSelector((state: RootState) => state.user.user);
+  const dispatch = useDispatch<AppDispatch>();
+  const isLiked = useSelector((state: RootState) =>
+    state.animals.interestedAnimals.some((interestedPet) => interestedPet.id === pet.id),
+  );
   const {
     name,
     type,
@@ -71,7 +77,8 @@ export const Card = ({ pet }: { pet: Pet }) => {
           className="bg-white rounded-full w-10 h-10 flex items-center justify-center shadow-md cursor-pointer hover:bg-rgb(var(--color-primary)) transition-colors"
           onClick={(event) => {
             event.stopPropagation();
-            setIsLiked(!isLiked);
+            if (user) dispatch(toggleInterested(pet));
+            else navigate("/login");
           }}
         >
           <Heart

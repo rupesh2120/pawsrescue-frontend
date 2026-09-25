@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
 import userReducer from './userSlice'
+import animalsReducer from './animalsSlice'
 
 const appStore = configureStore({
   reducer: {
     user: userReducer,
+    animals: animalsReducer,
   },
 })
 

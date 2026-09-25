@@ -6,6 +6,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { ServicePage } from "./pages/ServicePage";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { PostAdoptionPage } from "./pages/PostAdoptionPage";
 
 export const router = createBrowserRouter([
   {
@@ -36,7 +37,7 @@ export const router = createBrowserRouter([
           },
           {
             path: "/post-adoption",
-            element: <ServicePage title="Post Adoption" description="Keep your adoption journey supported with Paws Rescue resources." />,
+            element: <PostAdoptionPage />,
           },
         ],
       },

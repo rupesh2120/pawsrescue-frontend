@@ -8,8 +8,8 @@ import { useDispatch } from "react-redux";
 import { setUser, clearUser } from "../utils/userSlice";
 
 export const LoginPage = () => {
-  const [userName, setUserName] = useState("");
-  const [password, setPassword] = useState("");
+  const [userName, setUserName] = useState("rupeshsharmatest@gmail.com");
+  const [password, setPassword] = useState("Rupesh@1234");
   const [loginError, setLoginError] = useState("");
 
   const navigate = useNavigate();
