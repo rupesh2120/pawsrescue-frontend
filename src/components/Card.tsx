@@ -69,7 +69,7 @@ export const Card = ({ pet }: { pet: Pet }) => {
                 : "rgb(var(--color-primary))",
             }}
           >
-            {isVaccinated ? "Vaccinated" : "Not Vaccinated"}
+            {isVaccinated === undefined ? "Vaccination unknown" : isVaccinated ? "Vaccinated" : "Not Vaccinated"}
           </p>
         </div>
 
@@ -94,21 +94,21 @@ export const Card = ({ pet }: { pet: Pet }) => {
       <div className="p-3">
         <h3 className="text-lg font-bold mb-1">{name}</h3>
         <p className="text-xs text-gray-600 mb-1">
-          {breed} - {age} years
+          {[breed, age !== undefined ? `${age} years` : undefined].filter(Boolean).join(" · ")}
         </p>
         <div className="flex items-center gap-2 mb-2">
           <div className="flex flex-row items-center gap-1">
             <MapPin size={12} className="text-gray-600" />
             <p className="text-xs text-gray-600">{location}</p>
           </div>
-          <div className="flex flex-row items-center gap-1">
+          {rescuedDate && <div className="flex flex-row items-center gap-1">
             <Calendar size={12} className="text-gray-600" />
             <p className="text-xs text-gray-600">
               Rescued: {new Date(rescuedDate).toLocaleDateString()}
             </p>
-          </div>
+          </div>}
         </div>
-        <Section title="Attributes" className="">
+        {attributes.length > 0 && <Section title="Attributes" className="">
           <div>
             {attributes.map((attr, index) => (
               <span
@@ -119,7 +119,7 @@ export const Card = ({ pet }: { pet: Pet }) => {
               </span>
             ))}
           </div>
-        </Section>
+        </Section>}
       </div>
       </div>
     </>

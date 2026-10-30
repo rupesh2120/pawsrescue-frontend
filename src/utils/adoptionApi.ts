@@ -7,6 +7,10 @@ export interface AdoptionFormData {
   location: {
     city: string;
     address?: string;
+    coordinates?: {
+      type: "Point";
+      coordinates: [number, number];
+    };
   };
   photos: string[];
   breed?: string;
@@ -19,6 +23,7 @@ export interface AdoptionFormData {
     status?: string;
   };
   rescuedDate?: string;
+  availableSince?: string;
   adoptionFee?: number;
 }
 
@@ -45,10 +50,10 @@ export const fetchMyAdoptionPosts = async () => {
   return response.data.data;
 };
 
-export const publishAdoptionPost = async (id: string) => {
+export const publishAdoptionPost = async (id: string, data: Partial<AdoptionFormData> = {}) => {
   const response = await axios.patch<{ data: AdoptionPost }>(
     `${API_URL}/animal/${id}`,
-    { status: "published" },
+    { ...data, status: "published" },
     { withCredentials: true },
   );
   return response.data.data;
@@ -58,6 +63,15 @@ export const updateAdoptionPost = async (id: string, data: Partial<AdoptionFormD
   const response = await axios.patch<{ data: AdoptionPost }>(
     `${API_URL}/animal/${id}`,
     data,
+    { withCredentials: true },
+  );
+  return response.data.data;
+};
+
+export const updateAdoptionPostStatus = async (id: string, status: AdoptionPost["status"]) => {
+  const response = await axios.patch<{ data: AdoptionPost }>(
+    `${API_URL}/animal/${id}`,
+    { status },
     { withCredentials: true },
   );
   return response.data.data;

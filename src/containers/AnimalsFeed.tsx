@@ -19,11 +19,12 @@ export const AnimalsFeed = () => {
   const [locationPromptVisible, setLocationPromptVisible] = useState(false);
   const suggestionRequest = useRef<AbortController | null>(null);
   const dispatch = useDispatch<AppDispatch>();
+  const userId = useSelector((state: RootState) => state.user.user?._id);
   const { animals: petsData, isLoading, error: feedError } = useSelector((state: RootState) => state.animals);
 
   useEffect(() => {
     void dispatch(fetchAnimals({ limit: 50 }));
-  }, [dispatch]);
+  }, [dispatch, userId]);
 
   useEffect(() => {
     const query = locationText.trim();

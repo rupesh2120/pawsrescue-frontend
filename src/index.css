@@ -90,3 +90,31 @@
   border-color: transparent;
   box-shadow: 0 0 0 2px rgb(253 186 116);
 }
+
+.field-error {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: rgb(220 38 38);
+}
+
+.profile-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-radius: 0.375rem;
+  background: rgb(249 250 251);
+  padding: 0.75rem 1rem;
+}
+
+.profile-detail span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(107 114 128);
+}
+
+.profile-detail strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(17 24 39);
+}

@@ -2,7 +2,7 @@ import { LockKeyhole, PawPrint, UserRound } from "lucide-react";
 import { useState } from "react";
 import axios from "axios";
 import { API_URL } from "../constants/api";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 
 import { setUser, clearUser } from "../utils/userSlice";
@@ -28,7 +28,7 @@ export const LoginPage = () => {
       const response = await axios.post(
         `${API_URL}/login`,
         {
-          email: userName,
+          identifier: userName,
           password: password,
         },
         { withCredentials: true },
@@ -38,7 +38,7 @@ export const LoginPage = () => {
       navigate("/");
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 401) {
-        setLoginError(error.response.data.error ?? "Invalid username or password.");
+        setLoginError(error.response.data.message ?? "Invalid name, email, or password.");
       } else {
         console.error("Login failed:", error);
         setLoginError("Unable to log in right now. Please try again.");
@@ -80,7 +80,7 @@ export const LoginPage = () => {
                 type="text"
                 name="username"
                 autoComplete="username"
-                placeholder="Enter your name or username"
+                placeholder="Enter your name or username or Email"
                 required
                 className="w-full rounded-md border border-gray-300 py-3 pl-10 pr-3 text-gray-900 outline-none transition focus:border-transparent focus:ring-2 focus:ring-orange-300"
                 value={userName}
@@ -128,6 +128,9 @@ export const LoginPage = () => {
           >
             Log in
           </button>
+          <p className="text-center text-sm text-gray-600">
+            Don&apos;t have an account? <Link className="font-semibold text-[rgb(var(--color-primary))] hover:underline" to="/signup">Create one</Link>
+          </p>
         </div>
       </div>
     </main>

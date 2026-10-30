@@ -60,6 +60,7 @@ export const ProfileMenu = () => {
             <UserRound size={16} />
             Profile
           </button>
+          <button type="button" role="menuitem" onClick={() => { setIsOpen(false); navigate("/requests"); }} className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm text-gray-700 hover:bg-orange-50">Requests & messages</button>
           <button
             type="button"
             onClick={() => void handleLogout()}

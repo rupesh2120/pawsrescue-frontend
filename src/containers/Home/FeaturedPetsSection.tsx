@@ -10,12 +10,21 @@ export interface Pet {
   id: number | string,
   name: string,
   type: string,
-  age: number,
-  breed: string,
-  isVaccinated: boolean,
+  age?: number,
+  breed?: string,
+  isVaccinated?: boolean,
   liked: boolean,
+  contactRequestId?: string,
+  contactRequestStatus?: string,
   location: string,
-  rescuedDate: string,
+  rescuedDate?: string,
+  about?: string,
+  gender?: string,
+  healthStatus?: string,
+  address?: string,
+  availableSince?: string,
+  adoptionFee?: number,
+  contact?: { orgName?: string },
   attributes: string[],
   imageUrl: string,
 }
@@ -23,11 +32,12 @@ export interface Pet {
 export const FeaturedPetsSection = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
+  const userId = useSelector((state: RootState) => state.user.user?._id);
   const { animals: petsData, error: feedError } = useSelector((state: RootState) => state.animals);
 
   useEffect(() => {
     void dispatch(fetchAnimals({ limit: 6 }));
-  }, [dispatch]);
+  }, [dispatch, userId]);
 
   return (
     <div className="py-16 bg-gray-60">

@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from "../../components/Button"
 import { Sparkles, Heart } from "lucide-react"
 
@@ -35,7 +35,8 @@ export const HeroSection = () => {
           onClick={() => navigate('/animals')}
           showHoverIcon={true}
         />
-        <Button 
+        <Link to="/post-adoption">
+          <Button 
           text="Post for Adoption"
           bgColor="var(--color-white-light)"
           textColor="white"
@@ -46,6 +47,7 @@ export const HeroSection = () => {
           onClick={() => {}}
           showHoverIcon={true}
         />
+        </Link>
       </div>
     </div>
   )
