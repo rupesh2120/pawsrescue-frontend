@@ -4,7 +4,8 @@ import { HomePage } from "./containers/Home/HomePage";
 import { AnimalsFeed } from "./containers/AnimalsFeed";
 import { LoginPage } from "./pages/LoginPage";
 import { ProfilePage } from "./pages/ProfilePage";
-import { ServicePage } from "./pages/ServicePage";
+import { VetCarePage } from "./pages/VetCarePage";
+import { AboutPage } from "./pages/AboutPage";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { PostAdoptionPage } from "./pages/PostAdoptionPage";
 import { RequestsPage } from "./pages/RequestsPage";
@@ -30,6 +31,8 @@ export const router = createBrowserRouter([
         path: "/signup",
         element: <SignupPage />,
       },
+      { path: "/vet-care", element: <VetCarePage /> },
+      { path: "/about", element: <AboutPage /> },
       {
         element: <ProtectedRoute />,
         children: [
@@ -37,10 +40,6 @@ export const router = createBrowserRouter([
           {
             path: "/profile",
             element: <ProfilePage />,
-          },
-          {
-            path: "/vet-care",
-            element: <ServicePage title="Vet Care" description="Access veterinary support and care resources for your pet." />,
           },
           {
             path: "/post-adoption",

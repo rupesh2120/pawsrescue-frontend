@@ -5,9 +5,9 @@ import { ProfileMenu } from "../components/ProfileMenu";
 export const Topbar = () => {
   return (
     <div className="bg-gray-200 p-4">
-      <div className="mx-4 flex flex-row items-center justify-between gap-4 sm:mx-16">
+      <div className="mx-0 flex flex-col items-start justify-between gap-4 lg:mx-8 xl:flex-row xl:items-center">
         <PawLogo />
-        <div className="flex items-center gap-4">
+        <div className="flex w-full min-w-0 items-center gap-4 xl:w-auto">
           <NavigationBar />
           <ProfileMenu />
         </div>
