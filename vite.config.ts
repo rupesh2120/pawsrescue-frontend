@@ -9,7 +9,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
     : mode === 'staging' ? 'http://localhost:7001' : ''
   const value = env.VITE_API_URL || (local ? fallback : '')
 
-  if (!isPreview) {
+  if (!isPreview && value !== '/api') {
     let url: URL
     try {
       url = new URL(value)

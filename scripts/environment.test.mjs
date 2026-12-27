@@ -34,3 +34,11 @@ test('development and local staging allow loopback HTTP', async () => {
   await config('http://localhost:7000', 'serve', 'development')
   await config('http://localhost:7001', 'serve', 'staging')
 })
+
+test('Nginx same-origin API path is allowed exactly', async () => {
+  const result = await config('/api')
+  assert.equal(JSON.parse(result.define['import.meta.env.VITE_API_URL']), '/api')
+  for (const path of ['//other.test', '/api/', '/api?token=test']) {
+    await assert.rejects(config(path))
+  }
+})
