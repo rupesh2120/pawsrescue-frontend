@@ -1,6 +1,6 @@
 import { ChevronDown, LogOut, UserRound } from "lucide-react";
 import axios from "axios";
-import { useState } from "react";
+
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { API_URL } from "../constants/api";
@@ -12,11 +12,10 @@ const getUserLabel = (user: Record<string, unknown>) => {
   return typeof label === "string" && label ? label : "Profile";
 };
 
-export const ProfileMenu = () => {
+export const ProfileMenu = ({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (open: boolean) => void }) => {
   const user = useSelector((state: RootState) => state.user.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [isOpen, setIsOpen] = useState(false);
 
   if (!user) return null;
 
@@ -36,18 +35,18 @@ export const ProfileMenu = () => {
     <div className="relative">
       <button
         type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        className="flex items-center gap-2 rounded-md px-3 py-2 font-semibold text-gray-800 transition hover:bg-white"
-        aria-expanded={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex size-11 items-center justify-center rounded-md sm:w-auto sm:gap-2 sm:px-2 font-semibold text-gray-800 transition hover:bg-white"
+        aria-label="Account menu" aria-expanded={isOpen}
         aria-haspopup="menu"
       >
         <UserRound size={18} />
-        <span>{getUserLabel(user)}</span>
-        <ChevronDown size={16} />
+        <span className="hidden max-w-32 truncate sm:block lg:max-w-20 xl:max-w-40">{getUserLabel(user)}</span>
+        <ChevronDown className="hidden sm:block" size={16} />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full z-30 mt-2 min-w-44 overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg" role="menu">
+        <div className="absolute right-0 top-full z-30 mt-2 w-52 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-md border border-gray-200 bg-white shadow-lg" role="menu">
           <button
             type="button"
             onClick={() => {

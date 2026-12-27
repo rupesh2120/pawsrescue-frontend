@@ -41,18 +41,18 @@ const PetModalContent = ({ pet, onClose }: Pick<PetModalProps, "pet" | "onClose"
   const hasContact = Boolean(contact?.orgName);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center z-50 p-4"
+    <div className="fixed inset-0 flex items-center justify-center z-50 p-2 sm:p-4"
       style={{ backgroundColor: "rgba(10, 9, 9, 0.7)" }} onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={`${name} details`}
-        className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+        className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[calc(100dvh-1rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain"
         onClick={(event) => event.stopPropagation()}>
-        <div className="flex justify-between items-center p-6 border-b">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b bg-white px-4 py-2 sm:px-6 sm:py-4">
           <h2 className="text-2xl font-bold">{name}</h2>
-          <button onClick={onClose} aria-label="Close animal details" className="text-gray-500 hover:text-gray-700 transition-colors"><X size={24} /></button>
+          <button onClick={onClose} aria-label="Close animal details" className="grid size-11 shrink-0 place-items-center text-gray-500 hover:text-gray-700 transition-colors"><X size={24} /></button>
         </div>
-        <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <img src={imageUrl} alt={name} className="w-full h-64 object-cover rounded-lg mb-4" />
+            <img src={imageUrl} alt={name} className="w-full h-48 sm:h-64 object-cover rounded-lg mb-4" />
             <div className="space-y-3">
               {age !== undefined && <InfoItem label="Age" value={`${age} years`} icon="🎂" />}
               <InfoItem label="Type" value={type} icon="🐾" />

@@ -48,13 +48,13 @@ export const SignupPage = () => {
   };
 
   return (
-    <main className="min-h-[calc(100vh-80px)] bg-orange-50 px-4 py-12 sm:py-20">
-      <div className="mx-auto w-full max-w-md rounded-lg bg-white p-6 shadow-xl sm:p-8">
+    <main className="min-h-[calc(100dvh-60px)] lg:min-h-[calc(100dvh-76px)] bg-orange-50 px-3 py-6 sm:px-4 sm:py-20">
+      <div className="mx-auto w-full max-w-md rounded-lg bg-white p-4 shadow-xl sm:p-8">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "var(--color-primary-light-bg)", color: "rgb(var(--color-primary))" }}>
             <PawPrint size={28} aria-hidden="true" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Create your account</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Create your account</h1>
           <p className="mt-2 text-sm text-gray-600">Join Paws Rescue and help pets find a loving home.</p>
         </div>
 

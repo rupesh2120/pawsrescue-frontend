@@ -40,7 +40,7 @@ export const FeaturedPetsSection = () => {
   }, [dispatch, userId]);
 
   return (
-    <div className="py-16 bg-gray-60">
+    <div className="px-4 py-8 sm:px-6 lg:py-16">
       <div className="max-w-6xl mx-auto">
        <Cards petsData={petsData} />
       {feedError && <p className="mt-4 text-center text-sm text-red-600">{feedError}</p>}

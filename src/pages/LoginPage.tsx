@@ -8,8 +8,8 @@ import { useDispatch } from "react-redux";
 import { setUser, clearUser } from "../utils/userSlice";
 
 export const LoginPage = () => {
-  const [userName, setUserName] = useState("rupeshsharmatest@gmail.com");
-  const [password, setPassword] = useState("Rupesh@1234");
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
 
   const navigate = useNavigate();
@@ -47,8 +47,8 @@ export const LoginPage = () => {
     }
   }
   return (
-    <main className="min-h-[calc(100vh-80px)] bg-orange-50 px-4 py-12 sm:py-20">
-      <div className="mx-auto w-full max-w-md rounded-lg bg-white p-6 shadow-xl sm:p-8">
+    <main className="min-h-[calc(100dvh-60px)] lg:min-h-[calc(100dvh-76px)] bg-orange-50 px-3 py-6 sm:px-4 sm:py-20">
+      <div className="mx-auto w-full max-w-md rounded-lg bg-white p-4 shadow-xl sm:p-8">
         <div className="mb-8 text-center">
           <div
             className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full"
@@ -59,7 +59,7 @@ export const LoginPage = () => {
           >
             <PawPrint size={28} aria-hidden="true" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Welcome back</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Welcome back</h1>
           <p className="mt-2 text-sm text-gray-600">
             Sign in to continue helping pets find a home.
           </p>
@@ -68,7 +68,7 @@ export const LoginPage = () => {
         <div className="space-y-5">
           <label className="block">
             <span className="mb-2 block text-sm font-semibold text-gray-700">
-              Name or username
+              Name, username or email
             </span>
             <span className="relative block">
               <UserRound
@@ -80,7 +80,7 @@ export const LoginPage = () => {
                 type="text"
                 name="username"
                 autoComplete="username"
-                placeholder="Enter your name or username or Email"
+                placeholder="Name or email"
                 required
                 className="w-full rounded-md border border-gray-300 py-3 pl-10 pr-3 text-gray-900 outline-none transition focus:border-transparent focus:ring-2 focus:ring-orange-300"
                 value={userName}

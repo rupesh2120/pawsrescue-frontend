@@ -196,15 +196,15 @@ export const PostAdoptionPage = () => {
   };
 
   return (
-    <main className="min-h-[calc(100vh-80px)] bg-orange-50 px-4 py-12 sm:py-16">
-      <section className="mx-auto max-w-3xl rounded-lg bg-white p-6 shadow-xl sm:p-10">
+    <main className="min-h-[calc(100dvh-60px)] lg:min-h-[calc(100dvh-76px)] bg-orange-50 px-3 py-6 sm:px-4 sm:py-16">
+      <section className="mx-auto max-w-3xl rounded-lg bg-white p-4 shadow-xl sm:p-10">
         <div className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-wider text-[rgb(var(--color-primary))]">Help a pet find home</p>
-          <h1 className="mt-2 text-3xl font-bold text-gray-900">Post for adoption</h1>
+          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900">Post for adoption</h1>
           <p className="mt-2 text-gray-600">{editId ? "Add any details you want, then post for adoption in one step. Extra pet details are optional." : "Start with the essentials and save a draft. Add optional details and publish from My Posts."}</p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <label className="sm:col-span-2"><span className="field-label">Pet name <span className="text-red-400">*</span></span><input className="field-input" value={form.name} onChange={(event) => { updateField("name", event.target.value); clearRequiredError("name"); }} placeholder="e.g. Max" />{requiredErrors.name && <span className="field-error">This field is required.</span>}</label>
           <label><span className="field-label">Species <span className="text-red-400">*</span></span><select className="field-input" value={form.species} onChange={(event) => { updateField("species", event.target.value); clearRequiredError("species"); }}><option value="">Select species</option><option>Dog</option><option>Cat</option><option>Bird</option><option>Rabbit</option><option>Other</option></select>{requiredErrors.species && <span className="field-error">This field is required.</span>}</label>
           <label><span className="field-label">Breed</span><input className="field-input" value={form.breed ?? ""} onChange={(event) => updateField("breed", event.target.value)} placeholder="e.g. Golden Retriever" /></label>
@@ -227,7 +227,7 @@ export const PostAdoptionPage = () => {
           <div className="sm:col-span-2">
             <span className="field-label">Photo URL <span className="text-red-400">*</span></span>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <input type="url" className="field-input flex-1" value={form.photos[0].startsWith("data:") ? "" : form.photos[0]} onChange={(event) => { updateField("photos", [event.target.value]); clearRequiredError("photo"); }} placeholder="https://..." />
+              <input type="url" className="field-input sm:flex-1" value={form.photos[0].startsWith("data:") ? "" : form.photos[0]} onChange={(event) => { updateField("photos", [event.target.value]); clearRequiredError("photo"); }} placeholder="https://..." />
               <label className="flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-300 px-4 py-3 text-sm font-semibold text-gray-700 transition hover:bg-orange-50">
                 <ImagePlus size={18} />
                 Upload image
@@ -238,7 +238,7 @@ export const PostAdoptionPage = () => {
             {requiredErrors.photo && <span className="field-error">This field is required.</span>}
           </div>
           <label className="sm:col-span-2"><span className="field-label">About the pet</span><textarea className="field-input min-h-28" value={form.about ?? ""} onChange={(event) => updateField("about", event.target.value)} placeholder="Tell adopters about their personality and needs" /></label>
-          <label><span className="field-label">Attributes</span><input className="field-input" value={form.attributes?.join(", ") ?? ""} onChange={(event) => updateField("attributes", event.target.value.split(","))} placeholder="Friendly, playful, energetic" /><span className="mt-1 block text-xs text-gray-500">Separate attributes with commas.</span></label>
+          <label><span className="field-label">Attributes</span><input className="field-input" value={form.attributes?.join(", ") ?? ""} onChange={(event) => updateField("attributes", event.target.value.split(","))} placeholder="Friendly, playful" /><span className="mt-1 block text-xs text-gray-500">Separate attributes with commas.</span></label>
           <label><span className="field-label">Health status</span><select className="field-input" value={form.health?.status ?? ""} onChange={(event) => updateField("health", { ...form.health, vaccinated: form.health?.vaccinated ?? false, status: event.target.value || undefined })}><option value="">Select health status</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs Care</option></select></label>
           <label><span className="field-label">Rescued date</span><input type="date" className="field-input" value={form.rescuedDate?.slice(0, 10) ?? ""} onChange={(event) => updateField("rescuedDate", event.target.value || undefined)} /></label>
           <label><span className="field-label">Available since</span><input type="date" className="field-input" value={form.availableSince?.slice(0, 10) ?? ""} onChange={(event) => updateField("availableSince", event.target.value || undefined)} /></label>

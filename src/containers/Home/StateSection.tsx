@@ -9,12 +9,12 @@ interface StatCard {
 
 const StatCard = ({ icon, number, label, iconColor }: StatCard) => {
   return (
-    <div className="flex flex-col items-center justify-center p-8 rounded-lg bg-white shadow-md">
+    <div className="flex flex-col items-center justify-center p-5 lg:p-8 text-center rounded-lg bg-white shadow-md">
       <div className="mb-4" style={{ color: iconColor }}>
         {icon}
       </div>
-      <h3 className="text-4xl font-bold mb-2 text-gray-900">{number}</h3>
-      <p className="text-gray-600 text-lg">{label}</p>
+      <h3 className="text-3xl lg:text-4xl font-bold mb-2 text-gray-900">{number}</h3>
+      <p className="text-gray-600 text-base lg:text-lg">{label}</p>
     </div>
   )
 }
@@ -42,9 +42,9 @@ export const StatesSection = () => {
   ]
 
   return (
-    <div className="py-16 bg-gray-60">
+    <div className="px-4 py-8 sm:px-6 lg:py-16">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-8">
           {stats.map((stat, index) => (
             <StatCard
               key={index}

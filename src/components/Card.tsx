@@ -45,10 +45,10 @@ export const Card = ({ pet }: { pet: Pet }) => {
       <img
         src={imageUrl}
         alt={name}
-        className="w-full h-[16rem] object-cover rounded-t-lg"
+        className="w-full h-56 lg:h-64 object-cover rounded-t-lg"
       />
-      <div className="absolute top-4 left-4 right-4 flex flex-row justify-between">
-        <div className="flex flex-row gap-2 items-center">
+      <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+        <div className="flex flex-wrap gap-1 items-center">
           <span
             className="inline-block rounded-full px-3 py-1 text-sm font-semibold"
             style={{
@@ -74,7 +74,7 @@ export const Card = ({ pet }: { pet: Pet }) => {
         </div>
 
         <div
-          className="bg-white rounded-full w-10 h-10 flex items-center justify-center shadow-md cursor-pointer hover:bg-rgb(var(--color-primary)) transition-colors"
+          className="bg-white rounded-full size-11 shrink-0 flex items-center justify-center shadow-md cursor-pointer hover:bg-rgb(var(--color-primary)) transition-colors"
           onClick={(event) => {
             event.stopPropagation();
             if (user) dispatch(toggleInterested(pet));
@@ -96,7 +96,7 @@ export const Card = ({ pet }: { pet: Pet }) => {
         <p className="text-xs text-gray-600 mb-1">
           {[breed, age !== undefined ? `${age} years` : undefined].filter(Boolean).join(" · ")}
         </p>
-        <div className="flex items-center gap-2 mb-2">
+        <div className="flex flex-wrap items-center gap-2 mb-2">
           <div className="flex flex-row items-center gap-1">
             <MapPin size={12} className="text-gray-600" />
             <p className="text-xs text-gray-600">{location}</p>
@@ -113,7 +113,7 @@ export const Card = ({ pet }: { pet: Pet }) => {
             {attributes.map((attr, index) => (
               <span
                 key={index}
-                className="inline-block bg-gray-200 rounded-full px-2 py-1 text-xs font-semibold text-gray-700 mr-1 mb-1"
+                className="inline-block max-w-full bg-gray-200 rounded-full px-2 py-1 text-xs font-semibold text-gray-700 mr-1 mb-1"
               >
                 {attr}
               </span>

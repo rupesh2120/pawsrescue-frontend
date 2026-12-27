@@ -40,9 +40,9 @@ export const MyAdoptionPostCard = ({ post, onUpdate }: { post: AdoptionPost; onU
   const cancel = () => { setConfirmation(null); setError(""); actionRef.current?.focus(); };
 
   return <article className="rounded-md border border-gray-200 p-5">
-    <div className="flex flex-col justify-between gap-4 sm:flex-row">
+    <div className="flex flex-col justify-between gap-4 lg:flex-row">
       <div className="flex items-center gap-4">
-        {post.photos[0] && <img src={post.photos[0]} alt={post.name} className="h-16 w-16 rounded-lg object-cover" />}
+        {post.photos[0] && <img src={post.photos[0]} alt={post.name} className="size-16 shrink-0 rounded-lg object-cover" />}
         <div><h2 className="text-xl font-bold text-gray-900">{post.name}</h2><p className="mt-1 text-sm text-gray-600">{post.species} · {post.location.city}</p></div>
       </div>
       <span className={`flex h-fit w-fit items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${adopted ? "bg-green-100 text-green-800" : post.status === "published" ? "bg-blue-100 text-blue-800" : "bg-orange-100 text-orange-800"}`}>

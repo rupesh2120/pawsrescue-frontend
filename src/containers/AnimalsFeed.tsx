@@ -108,10 +108,10 @@ export const AnimalsFeed = () => {
       : petsData.filter((pet) => pet.type === selectedType);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-gray-50 py-7 sm:py-12">
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">
             Animals for Adoption
           </h1>
           <p className="text-gray-600">
@@ -119,7 +119,7 @@ export const AnimalsFeed = () => {
           </p>
           <div className="relative max-w-2xl mx-auto mt-8 text-left">
             <form onSubmit={(event) => { event.preventDefault(); void handleAreaSearch(); }} className="flex flex-col sm:flex-row gap-3">
-              <div className="relative flex-1">
+              <div className="relative min-w-0 flex-1">
                 <MapPin size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
                 <input
                   value={locationText}
@@ -129,7 +129,7 @@ export const AnimalsFeed = () => {
                   className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-11 pr-4 text-gray-900 shadow-sm outline-none transition focus:border-[rgb(var(--color-primary))] focus:ring-2 focus:ring-[rgba(236,112,99,0.2)]"
                 />
                 {suggestions.length > 0 && (
-                  <div className="absolute left-0 right-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
+                  <div className="absolute left-0 right-0 top-full z-20 mt-2 max-h-[40dvh] overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-lg">
                     {suggestions.map((suggestion) => (
                       <button
                         key={`${suggestion.lat}-${suggestion.lon}`}
@@ -184,7 +184,7 @@ export const AnimalsFeed = () => {
             <button
               key={type}
               onClick={() => setSelectedType(type)}
-              className="px-6 py-2 rounded-full font-semibold transition-all duration-300"
+              className="min-h-11 px-4 sm:px-6 py-2 rounded-full font-semibold transition-all duration-300"
               style={{
                 backgroundColor:
                   selectedType === type
@@ -205,11 +205,11 @@ export const AnimalsFeed = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredPets.length > 0 ? (
             filteredPets.map((pet) => <Card key={pet.id} pet={pet} />)
           ) : (
-            <div className="col-span-full text-center py-12">
+            <div className="col-span-full text-center py-7 sm:py-12">
               <p className="text-gray-600 text-lg">
                 No animals found for the selected type.
               </p>

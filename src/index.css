@@ -213,7 +213,7 @@
 .profile-identity { text-align:center; padding:30px 20px 23px; }
 .profile-avatar { position:relative; margin:0 auto 17px; width:88px; height:88px; display:flex; align-items:center; justify-content:center; border:5px solid white; outline:1px solid #efdfd5; border-radius:50%; background:#f6e9e4; color:#b65f50; }
 .profile-avatar img { position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover; }
-.profile-avatar > span { position:absolute; bottom:-2px; right:-4px; padding:6px; border:3px solid white; border-radius:50%; color:white; background:#b65f50; }
+.profile-avatar > span { position:absolute; bottom:-2px; right:0; padding:6px; border:3px solid white; border-radius:50%; color:white; background:#b65f50; }
 .profile-identity h2 { font-size:21px; margin:0 0 9px; overflow-wrap:anywhere; }
 .profile-role { display:inline-block; font-size:11px; padding:4px 12px; border-radius:20px; background:#eef2eb; color:#55715a; text-transform:capitalize; }
 .profile-location { display:flex; align-items:center; justify-content:center; gap:5px; font-size:12px; color:#748078; margin-top:15px; }
@@ -276,3 +276,48 @@
 @media(max-width:900px) { .profile-layout { grid-template-columns:230px minmax(0,1fr); gap:18px; } .profile-panel { padding:22px; } .profile-completion-heading { flex-wrap:wrap; } .profile-completion-heading .profile-edit { margin-left:0; } .profile-panel-heading { flex-wrap:wrap; } }
 @media(max-width:700px) { .profile-banner { padding:32px 0 64px; } .profile-welcome { align-items:start; flex-direction:column; gap:19px; } .profile-layout { grid-template-columns:1fr; } .profile-identity { padding:23px 20px; } .profile-sidebar-note { display:none; } .profile-nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; } .profile-nav button { font-size:11px; margin:0; padding:12px 8px; } .profile-nav button:last-child { border:0; margin:0; padding:12px 8px; } .profile-form { grid-template-columns:1fr; } .profile-details-grid { gap:25px 12px; } .profile-info { gap:8px; } .profile-info-icon { width:30px; height:32px; } .profile-info strong { font-size:12px; } .profile-footnote { font-size:10px; } }
 @media(max-width:390px) { .profile-details-grid { grid-template-columns:1fr; } }
+
+/* Names, addresses, links and messages can contain unbroken strings. */
+#root { overflow-wrap: anywhere; }
+.field-input, .profile-form > *, .profile-layout > * { min-width: 0; }
+body:has([aria-modal="true"]) { overflow: hidden; }
+.care-suggestions { max-height: 40dvh; overflow-y: auto; }
+.care-filters { flex-wrap: wrap; }
+.care-filters button { min-height: 44px; }
+.care-hero .care-shell { padding-right: 38%; }
+.profile-form, .profile-details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+  .care-hero .care-shell { padding-right: 0; }
+  .care-hero-art { display: none; }
+  .about-values article { padding: 20px; }
+  .profile-form, .profile-details-grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-posts > article { padding: 14px; }
+  .profile-panel, .profile-completion { padding: 16px; }
+  .profile-nav button, .profile-edit { min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .care-search-row { flex-direction: column; align-items: stretch; }
+  .care-autocomplete { flex: auto; }
+  .care-hero h1 { font-size: clamp(2rem, 9vw, 2.625rem); }
+  .care-kindness { gap: 12px; padding: 16px; }
+  .care-filters { width: 100%; }
+  .care-filters button { flex: 1 auto; padding-inline: 8px; }
+  .profile-layout { grid-template-columns: minmax(0, 1fr); }
+  .profile-nav { padding: 8px; }
+  .profile-nav button { gap: 6px; font-size: 12px; }
+  .profile-identity { padding: 16px; }
+  .profile-avatar { width: 64px; height: 64px; }
+  .profile-form-actions > button { flex: 1 auto; }
+}
+@media (max-width: 480px) {
+  .profile-welcome .care-location, .about-actions, .about-actions .care-location { width: 100%; }
+  .profile-panel-heading h2 { font-size: 23px; }
+  .profile-panel-heading { gap: 12px; padding-bottom: 16px; margin-bottom: 18px; }
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .care-autocomplete input, .profile-form .field-input, .field-input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-animation { animation: none; }
+}

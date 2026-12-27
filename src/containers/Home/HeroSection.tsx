@@ -1,54 +1,24 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { Button } from "../../components/Button"
-import { Sparkles, Heart } from "lucide-react"
+import { Link } from "react-router-dom";
+import { Sparkles, Heart } from "lucide-react";
 
-export const HeroSection = () => {
-  const navigate = useNavigate();
-
-  return (
-    <div className="min-h-150 px-60 bg-gradient-hero justify-center items-center flex flex-col">
-      <Button 
-        text="Rescue • Rehabilitate • Rehome"
-        bgColor="var(--color-white-light)"
-        textColor="white"
-        padding="4px 8px"
-        radius="50px"
-        fontSize="12px"
-        fontWeight="600"
-        icon={<Sparkles size={14} />}
-        onClick={() => {}}
-      />
-      <h1 className="text-6xl font-bold mb-8 mt-2 text-white float-animation">Find Your Perfect Companion</h1>
-      <p className="text-2xl text-gray-200 mb-8 wrap text-center">
-        Give a rescued animal a second chance at happiness. Browse our lovable pets waiting for their forever homes.
-      </p>
-      <div className="flex flex-row w-[46%] justify-between">
-        <Button 
-          text="Browse Animals"
-          bgColor="var(--color-white)"
-          textColor="black"
-          padding="12px 32px"
-          radius="16px"
-          fontSize="18px"
-          fontWeight="600"
-          icon={<Heart size={14} />}
-          onClick={() => navigate('/animals')}
-          showHoverIcon={true}
-        />
-        <Link to="/post-adoption">
-          <Button 
-          text="Post for Adoption"
-          bgColor="var(--color-white-light)"
-          textColor="white"
-          padding="12px 32px"
-          radius="16px"
-          fontSize="18px"
-          fontWeight="600"
-          onClick={() => {}}
-          showHoverIcon={true}
-        />
-        </Link>
-      </div>
+export const HeroSection = () => (
+  <section className="bg-gradient-hero flex flex-col items-center justify-center px-4 py-14 text-center text-white sm:px-8 sm:py-20 lg:min-h-150">
+    <span className="flex items-center gap-2 rounded-full bg-white/20 px-3 py-1.5 text-xs font-semibold">
+      <Sparkles size={14} /> Rescue • Rehabilitate • Rehome
+    </span>
+    <h1 className="float-animation mt-6 mb-5 text-[clamp(2rem,6vw,3.75rem)] leading-tight font-bold text-balance">
+      Find Your Perfect Companion
+    </h1>
+    <p className="mb-8 max-w-3xl text-base leading-relaxed text-pretty sm:text-xl lg:text-2xl">
+      Give a rescued animal a second chance at happiness. Browse our lovable pets waiting for their forever homes.
+    </p>
+    <div className="grid w-full max-w-xs gap-3 font-semibold sm:max-w-lg sm:grid-cols-2 sm:gap-5 sm:text-lg">
+      <Link className="flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-black hover:shadow-lg" to="/animals">
+        <Heart size={18} /> Browse Animals
+      </Link>
+      <Link className="rounded-2xl bg-white/20 px-4 py-3 hover:shadow-lg" to="/post-adoption">
+        Post for Adoption
+      </Link>
     </div>
-  )
-}
+  </section>
+);
