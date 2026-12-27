@@ -1,3 +1,5 @@
+README.md
+
 # Logs
 logs
 *.log
@@ -22,3 +24,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Keep local credentials and generated material out of Git
+.env
+.env.*
+!.env.example
+.aws/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.tgz
+/output/

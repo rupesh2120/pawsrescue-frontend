@@ -71,3 +71,22 @@ export default defineConfig([
   },
 ])
 ```
+
+## Nearby veterinary care
+
+Clinic search uses the Google Maps JavaScript Places library, not public Overpass servers.
+No backend is needed. Setup is required before clinic cards can load:
+
+1. Create a Google Cloud project with billing enabled.
+2. Enable **Maps JavaScript API** and **Places API (New)**.
+3. Create a dedicated browser API key. Under application restrictions choose **Websites** and allow your local development URL (for example `http://localhost:5173/*`) and exact staging/production domains. Under API restrictions allow only those two APIs. Set quotas and billing alerts in Google Cloud.
+4. Set `VITE_GOOGLE_MAPS_API_KEY=your_browser_key` in your local `.env.development.local` (or `.env.staging.local` for staging mode). Restart Vite; rebuild deployed bundles when changing the key.
+
+Vite variables are visible in browser bundles. This key must be a referrer/API-restricted browser key; never put server credentials in it. No credentials are committed by this change.
+
+Search returns up to 20 nearest veterinary-care listings within 15 km, widening to 50 km only for an empty response. Both government and private clinics are eligible. Google does not provide a reliable ownership field: labels are based only on explicit wording in the listing name; other clinics remain in All care. Coverage is not guaranteed. Searches stop waiting after 12 seconds, with no automatic retries or Overpass fallback. SDK requests already sent may still complete and incur charges after cancellation. Place results are kept only in component state, not persisted. Address suggestions use Photon with an 8-second timeout.
+
+Before publishing, provide public application Terms of Use and Privacy Policy incorporating the Google terms/privacy requirements. Preserve Google Maps and third-party attributions with the results.
+
+Provider setup: https://developers.google.com/maps/documentation/javascript/place-get-started
+Key restrictions: https://developers.google.com/maps/api-security-best-practices

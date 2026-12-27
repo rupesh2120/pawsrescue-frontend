@@ -1,0 +1,12 @@
+.git
+**/.env*
+**/.aws
+**/.npmrc
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/node_modules
+dist
+output
+*.log
